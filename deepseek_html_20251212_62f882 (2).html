@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青山疗养院 - 患者康复指南</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a12;
+            color: #e0e0e0;
+            line-height: 1.6;
+            padding: 10px;
+            min-height: 100vh;
+            background-image: radial-gradient(#1a1a2e 1px, transparent 1px);
+            background-size: 20px 20px;
+            transition: filter 0.5s ease;
+        }
+        
+        body.low-sanity {
+            filter: hue-rotate(120deg) saturate(1.5);
+            animation: pulseBackground 3s infinite alternate;
+        }
+        
+        @keyframes pulseBackground {
+            0% { background-color: #0a0a12; }
+            100% { background-color: #1a0a1a; }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(15, 15, 25, 0.9);
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 20, 50, 0.5);
+            border: 1px solid #2a2a3e;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .container {
+            border-color: #ff0066;
+            box-shadow: 0 0 30px rgba(255, 0, 102, 0.3);
+            animation: containerPulse 5s infinite alternate;
+        }
+        
+        @keyframes containerPulse {
+            0% { box-shadow: 0 0 20px rgba(255, 0, 102, 0.2); }
+            100% { box-shadow: 0 0 40px rgba(255, 0, 102, 0.5); }
+        }
+        
+        header {
+            background: linear-gradient(to right, #0c2b5e, #1a1a2e);
+            padding: 20px;
+            border-bottom: 2px solid #3a3a5e;
+            text-align: center;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        
+        .low-sanity header {
+            background: linear-gradient(to right, #3a0a2e, #1a0a1a);
+            border-bottom-color: #ff0066;
+        }
+        
+        h1 {
+            color: #f0f0f0;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity h1 {
+            animation: textGlitch 5s infinite;
+        }
+        
+        .subtitle {
+            color: #a0c8ff;
+            font-size: 0.9rem;
+            font-style: italic;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .subtitle {
+            color: #ff66aa;
+            animation: subtitleFlicker 3s infinite;
+        }
+        
+        @keyframes textGlitch {
+            0%, 100% { transform: translateX(0); }
+            96% { transform: translateX(1px); }
+            97% { transform: translateX(-2px); }
+            98% { transform: translateX(2px); }
+            99% { transform: translateX(-1px); }
+        }
+        
+        @keyframes subtitleFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+        
+        @media (min-width: 768px) {
+            .game-area {
+                flex-direction: row;
+            }
+        }
+        
+        .info-panel {
+            padding: 20px;
+            flex: 1;
+            border-right: 1px solid #2a2a3e;
+            background-color: rgba(10, 10, 20, 0.7);
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .info-panel {
+            border-right-color: #ff0066;
+            background-color: rgba(20, 5, 15, 0.8);
+        }
+        
+        .game-panel {
+            padding: 20px;
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .rules-box {
+            background-color: rgba(20, 25, 40, 0.8);
+            border: 1px solid #3a3a5e;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .rules-box {
+            border-color: #ff0066;
+            background-color: rgba(40, 10, 30, 0.8);
+        }
+        
+        .rules-box h3 {
+            color: #7aa2f7;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .rules-box h3 {
+            color: #ff66aa;
+        }
+        
+        .rules-list {
+            list-style-type: none;
+            font-size: 0.85rem;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .rules-list {
+            color: #ff99cc;
+        }
+        
+        .rules-list li {
+            margin-bottom: 8px;
+            padding-left: 10px;
+            border-left: 2px solid #3a3a5e;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .rules-list li {
+            border-left-color: #ff0066;
+        }
+        
+        .rules-list .important {
+            border-left-color: #f7768e;
+            color: #f7768e;
+        }
+        
+        .low-sanity .rules-list .important {
+            border-left-color: #ff3399;
+            color: #ff3399;
+        }
+        
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            background-color: rgba(30, 30, 50, 0.6);
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #3a3a5e;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .stat-item {
+            background-color: rgba(50, 10, 40, 0.7);
+            border-color: #ff0066;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #7aa2f7;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .stat-value {
+            color: #ff66aa;
+            animation: statFlicker 2s infinite;
+        }
+        
+        @keyframes statFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #a0a8d0;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .stat-label {
+            color: #ff99cc;
+        }
+        
+        .game-text {
+            background-color: rgba(10, 10, 15, 0.9);
+            border: 1px solid #2a2a3e;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: 300px;
+            line-height: 1.7;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        
+        .low-sanity .game-text {
+            border-color: #ff0066;
+            background-color: rgba(15, 5, 10, 0.9);
+            color: #ffccdd;
+        }
+        
+        .game-text p {
+            margin-bottom: 15px;
+            transition: all 0.5s ease;
+        }
+        
+        .low-sanity .game-text::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 50%, rgba(255, 0, 102, 0.05) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .glitch-text {
+            animation: glitchEffect 0.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes glitchEffect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-1px, 1px); }
+            40% { transform: translate(-1px, -1px); }
+            60% { transform: translate(1px, 1px); }
+            80% { transform: translate(1px, -1px); }
+            100% { transform: translate(0); }
+        }
+        
+        .choice-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        @media (min-width: 480px) {
+            .choice-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .choice-btn {
+            background-color: #1a1a2e;
+            color: #c0c0e0;
+            border: 1px solid #3a3a5e;
+            border-radius: 5px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            text-align: left;
+            position: relative;
+        }
+        
+        .choice-btn:hover {
+            background-color: #2a2a4e;
+            border-color: #5a5a8e;
+            transform: translateY(-2px);
+        }
+        
+        .choice-btn:active {
+            transform: translateY(0);
+        }
+        
+        .low-sanity .choice-btn {
+            background-color: #2a0a1e;
+            border-color: #ff0066;
+            color: #ffccdd;
+        }
+        
+        .low-sanity .choice-btn:hover {
+            background-color: #3a0a2e;
+            border-color: #ff3399;
+        }
+        
+        .choice-btn.danger {
+            border-color: #f7768e;
+            color: #f7768e;
+        }
+        
+        .low-sanity .choice-btn.danger {
+            border-color: #ff3399;
+            color: #ff3399;
+        }
+        
+        .choice-btn.safe {
+            border-color: #73daca;
+            color: #73daca;
+        }
+        
+        .low-sanity .choice-btn.safe {
+            border-color: #66ffcc;
+            color: #66ffcc;
+        }
+        
+        .choice-btn.warning {
+            border-color: #e0af68;
+            color: #e0af68;
+        }
+        
+        .low-sanity .choice-btn.warning {
+            border-color: #ffcc66;
+            color: #ffcc66;
+        }
+        
+        .settings-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        
+        .settings-btn {
+            flex: 1;
+            padding: 8px;
+            background-color: #2a3a5e;
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .settings-btn:hover {
+            background-color: #3a4a6e;
+        }
+        
+        .low-sanity .settings-btn {
+            background-color: #3a0a3e;
+            border-color: #ff0066;
+            color: #ff99cc;
+        }
+        
+        .low-sanity .settings-btn:hover {
+            background-color: #4a0a4e;
+        }
+        
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 70px;
+            z-index: 1000;
+        }
+        
+        .music-btn {
+            background-color: rgba(30, 40, 60, 0.8);
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .music-btn:hover {
+            background-color: rgba(40, 50, 70, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .music-btn.off::after {
+            content: "🔇";
+        }
+        
+        .music-btn.on::after {
+            content: "🎵";
+        }
+        
+        .settings-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .settings-main-btn {
+            background-color: rgba(30, 40, 60, 0.8);
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .settings-main-btn:hover {
+            background-color: rgba(40, 50, 70, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .settings-main-btn::after {
+            content: "⚙️";
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(30, 40, 60, 0.95);
+            color: #c0d0ff;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #7aa2f7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            max-width: 300px;
+            display: none;
+        }
+        
+        .sanity-change-indicator {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(30, 40, 60, 0.9);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 1000;
+            display: none;
+            animation: fadeOut 2s forwards;
+        }
+        
+        .sanity-change-indicator.positive {
+            border: 1px solid #73daca;
+            background-color: rgba(115, 218, 202, 0.2);
+            color: #73daca;
+        }
+        
+        .sanity-change-indicator.negative {
+            border: 1px solid #f7768e;
+            background-color: rgba(247, 118, 142, 0.2);
+            color: #f7768e;
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; top: 20px; }
+            70% { opacity: 1; top: 20px; }
+            100% { opacity: 0; top: 0px; }
+        }
+        
+        .ending-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 10, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .ending-content {
+            max-width: 600px;
+            background-color: rgba(15, 15, 25, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #3a3a5e;
+        }
+        
+        .ending-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #7aa2f7;
+        }
+        
+        .ending-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .ending-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .ending-btn {
+            padding: 12px 25px;
+            background-color: #2a3a5e;
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+        }
+        
+        .ending-btn:hover {
+            background-color: #3a4a6e;
+        }
+        
+        .author-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 10, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .author-content {
+            max-width: 600px;
+            background-color: rgba(15, 15, 25, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #3a3a5e;
+            line-height: 1.8;
+        }
+        
+        .author-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #7aa2f7;
+        }
+        
+        .author-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .author-text .stay {
+            color: #ff0066;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            animation: pulseStay 2s infinite;
+        }
+        
+        @keyframes pulseStay {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .author-close-btn {
+            padding: 12px 25px;
+            background-color: #2a3a5e;
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+            margin-top: 20px;
+        }
+        
+        .author-close-btn:hover {
+            background-color: #3a4a6e;
+        }
+        
+        .rule-highlight {
+            background-color: rgba(122, 162, 247, 0.1);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .time-display {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #73daca;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .low-sanity .time-display {
+            color: #66ffcc;
+            animation: timeFlicker 3s infinite;
+        }
+        
+        @keyframes timeFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .location-display {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #e0af68;
+            margin-bottom: 15px;
+        }
+        
+        .low-sanity .location-display {
+            color: #ffcc66;
+        }
+        
+        /* 设置面板样式 */
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 15, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            display: none;
+        }
+        
+        .settings-content {
+            max-width: 500px;
+            background-color: rgba(20, 20, 35, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #3a3a5e;
+            width: 90%;
+        }
+        
+        .settings-title {
+            color: #7aa2f7;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .settings-option {
+            padding: 15px;
+            background-color: rgba(30, 35, 50, 0.8);
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .settings-option:hover {
+            background-color: rgba(40, 45, 60, 0.9);
+            border-color: #5a6a9e;
+        }
+        
+        .save-slot {
+            background-color: rgba(30, 35, 50, 0.8);
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .save-slot:hover {
+            background-color: rgba(40, 45, 60, 0.9);
+            border-color: #5a6a9e;
+        }
+        
+        .save-slot.empty {
+            opacity: 0.7;
+        }
+        
+        .save-slot-title {
+            font-weight: bold;
+            color: #7aa2f7;
+            margin-bottom: 5px;
+        }
+        
+        .save-slot-info {
+            font-size: 0.8rem;
+            color: #a0a8d0;
+        }
+        
+        .settings-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .panel-btn {
+            padding: 10px 20px;
+            background-color: #2a3a5e;
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .panel-btn:hover {
+            background-color: #3a4a6e;
+        }
+        
+        /* 解密界面样式 */
+        .puzzle-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 15, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            display: none;
+        }
+        
+        .puzzle-content {
+            max-width: 500px;
+            background-color: rgba(20, 20, 35, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid #3a3a5e;
+            width: 90%;
+        }
+        
+        .puzzle-title {
+            color: #7aa2f7;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .puzzle-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .puzzle-input {
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(10, 10, 20, 0.8);
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .puzzle-input:focus {
+            outline: none;
+            border-color: #7aa2f7;
+        }
+        
+        .puzzle-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .puzzle-btn {
+            flex: 1;
+            padding: 12px;
+            background-color: #2a3a5e;
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .puzzle-btn:hover {
+            background-color: #3a4a6e;
+        }
+        
+        .puzzle-hint {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #a0c8ff;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .cipher-text {
+            font-family: monospace;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        /* 欢迎面板样式 */
+        .welcome-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 5, 15, 0.98);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 4000;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .welcome-content {
+            max-width: 600px;
+            background-color: rgba(20, 20, 35, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid #3a3a5e;
+            width: 90%;
+        }
+        
+        .welcome-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #7aa2f7;
+        }
+        
+        .welcome-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #c0d0ff;
+        }
+        
+        .welcome-list {
+            text-align: left;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+        
+        .welcome-list li {
+            margin-bottom: 10px;
+            color: #a0c8ff;
+        }
+        
+        .confirm-btn {
+            padding: 12px 30px;
+            background-color: #2a3a5e;
+            color: #c0d0ff;
+            border: 1px solid #4a5a8e;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .confirm-btn:hover {
+            background-color: #3a4a6e;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 欢迎面板1 -->
+    <div class="welcome-panel" id="welcome-panel-1">
+        <div class="welcome-content">
+            <h2 class="welcome-title">游戏提示</h2>
+            <ul class="welcome-list">
+                <li>1. 内含恐怖音乐，玩家可自行开启或关闭音乐。</li>
+                <li>2. 游戏共有4个结局，可重复探索。</li>
+                <li>3. 游戏没有图片，没有图片，请放心游玩。</li>
+                <li>4. 游玩期间可进行读存档。</li>
+            </ul>
+            <button class="confirm-btn" id="confirm-btn-1">确定</button>
+        </div>
+    </div>
+    
+    <!-- 欢迎面板2 -->
+    <div class="welcome-panel hidden" id="welcome-panel-2">
+        <div class="welcome-content">
+            <h2 class="welcome-title">青山疗养院</h2>
+            <div class="welcome-text">
+                欢迎来到青山疗养院，在这里你可以卸下疲惫，静享永恒的安宁，感受家一般的沉默。我们提供专业贴身的照护，为每一天注入静谧与遗忘，让岁月停滞，身心长眠。
+            </div>
+            <button class="confirm-btn" id="confirm-btn-2">确定</button>
+        </div>
+    </div>
+    
+    <!-- 音乐控制按钮 -->
+    <div class="music-control">
+        <button class="music-btn on" id="music-btn"></button>
+    </div>
+    
+    <!-- 设置按钮 -->
+    <div class="settings-control">
+        <button class="settings-main-btn" id="settings-btn"></button>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>青山疗养院 - 患者康复指南</h1>
+            <div class="subtitle">沉浸式环境疗法体验 · 内部公示版</div>
+        </header>
+        
+        <div class="game-area">
+            <div class="info-panel">
+                <div class="time-display">时间: <span id="time-display">第1天 08:00</span></div>
+                <div class="location-display">地点: <span id="location-display">您的病房</span></div>
+                
+                <div class="rules-box">
+                    <h3>已触发的规则提醒</h3>
+                    <ul class="rules-list" id="rules-list">
+                        <li>记住：护士制服均为白色</li>
+                        <li>花园天使雕塑只有七尊</li>
+                        <li>夜晚锁门后不应有敲门声</li>
+                    </ul>
+                </div>
+                
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <div class="stat-value" id="sanity-value">85</div>
+                        <div class="stat-label">认知稳定度</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="day-value">1</div>
+                        <div class="stat-label">住院天数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="rules-remembered">3</div>
+                        <div class="stat-label">记住的规则</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="private-item">手表</div>
+                        <div class="stat-label">私人物品</div>
+                    </div>
+                </div>
+                
+                <div class="settings-area">
+                    <button class="settings-btn" id="game-settings-btn">游戏设置</button>
+                </div>
+            </div>
+            
+            <div class="game-panel">
+                <div class="game-text" id="game-text">
+                    <p>您缓缓睁开眼睛，发现自己躺在一间纯白色的房间中。阳光透过百叶窗的缝隙洒进来，在墙壁上形成一道道斑驳的光影。</p>
+                    <p>您坐起身，感到一阵轻微的头痛。床头柜上放着一本小册子，封面上写着《青山疗养院患者康复指南（内部公示版）》。</p>
+                    <p>您记得自己是因为工作压力过大、出现焦虑和失眠症状，被家人送到这里接受为期一个月的"沉浸式环境疗法"。今天是入院的第一天。</p>
+                    <p>门被轻轻推开，一位穿着白色制服的护士走了进来。"早上好，先生。感觉怎么样？早餐已经准备好了，之后我会带您熟悉一下疗养院的环境。"她微笑着说，但笑容似乎有些机械。</p>
+                </div>
+                
+                <div class="choice-buttons" id="choice-buttons">
+                    <button class="choice-btn safe" id="choice-1">询问护士关于疗养院的情况</button>
+                    <button class="choice-btn" id="choice-2">仔细阅读《康复指南》</button>
+                    <button class="choice-btn" id="choice-3">跟随护士去吃早餐</button>
+                    <button class="choice-btn warning" id="choice-4">尝试回忆自己是怎么来到这里的</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 设置面板 -->
+    <div class="settings-panel" id="settings-panel">
+        <div class="settings-content">
+            <h2 class="settings-title">游戏设置</h2>
+            <div class="settings-options">
+                <div class="settings-option" id="save-game-option">保存游戏</div>
+                <div class="settings-option" id="load-game-option">读取存档</div>
+                <div class="settings-option" id="restart-game-option">重新开始游戏</div>
+            </div>
+            <div class="settings-buttons">
+                <button class="panel-btn" id="settings-close-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 存档/读档面板 -->
+    <div class="settings-panel hidden" id="save-load-panel">
+        <div class="settings-content">
+            <h2 class="settings-title" id="panel-title">选择存档位</h2>
+            <div id="save-slots">
+                <!-- 存档位将通过JS动态生成 -->
+            </div>
+            <div class="settings-buttons">
+                <button class="panel-btn" id="panel-cancel">返回</button>
+                <button class="panel-btn" id="panel-confirm">确认</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 解密面板 -->
+    <div class="puzzle-panel" id="puzzle-panel">
+        <div class="puzzle-content">
+            <h2 class="puzzle-title" id="puzzle-title">谜题</h2>
+            <div class="puzzle-text" id="puzzle-text"></div>
+            <input type="text" class="puzzle-input" id="puzzle-input" placeholder="请输入答案...">
+            <div class="puzzle-buttons">
+                <button class="puzzle-btn" id="puzzle-submit">提交</button>
+                <button class="puzzle-btn" id="puzzle-cancel">取消</button>
+            </div>
+            <div class="puzzle-hint" id="puzzle-hint"></div>
+        </div>
+    </div>
+    
+    <!-- 认知稳定度变化提示 -->
+    <div class="sanity-change-indicator" id="sanity-change-indicator"></div>
+    
+    <!-- 通知 -->
+    <div class="notification" id="notification">
+        <div id="notification-text"></div>
+    </div>
+    
+    <!-- 结局屏幕 -->
+    <div class="ending-screen" id="ending-screen">
+        <div class="ending-content">
+            <h2 class="ending-title" id="ending-title">结局标题</h2>
+            <div class="ending-text" id="ending-text">结局描述将显示在这里</div>
+            <div class="ending-buttons">
+                <button class="ending-btn" id="ending-restart-btn">想要改变结局吗？</button>
+                <button class="ending-btn" id="ending-author-btn">作者的话</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 作者的话面板 -->
+    <div class="author-message" id="author-message">
+        <div class="author-content">
+            <h2 class="author-title">来自玉桂狗的问候</h2>
+            <div class="author-text">
+                <p>您好哇，我是玉桂狗，恭喜你通关啦！有没有去探索其他其他的结局呢，不知道您玩得是否尽兴?不尽兴的话欢迎入住青山疗养院哦嘿嘿。</p>
+                <p>第一次制作网页版游戏，如有不足，敬请见谅。有任何疑问或游戏可以改善的地方欢迎联系我哦~</p>
+                <p>我们下次。。。下。。此。。。。。<span class="stay">留下来！！！留下来！！</span></p>
+            </div>
+            <button class="author-close-btn" id="author-close-btn">关闭</button>
+        </div>
+    </div>
+    
+    <!-- 音频元素 -->
+    <audio id="normal-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="creepy-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-dark-ambience-447.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // 凯撒密码加密/解密函数
+        function caesarCipher(text, shift, decrypt = false) {
+            if (decrypt) shift = (26 - shift) % 26;
+            
+            return text.replace(/[a-z]/gi, function(char) {
+                const code = char.charCodeAt(0);
+                let base = code >= 65 && code <= 90 ? 65 : code >= 97 && code <= 122 ? 97 : null;
+                if (base === null) return char;
+                
+                return String.fromCharCode(((code - base + shift) % 26) + base);
+            });
+        }
+        
+        // 游戏状态
+        let gameState = {
+            day: 1,
+            time: "08:00",
+            location: "病房",
+            sanity: 85,
+            rulesRemembered: 3,
+            privateItem: "手表",
+            hasReadGuide: false,
+            knowsMelody: false,
+            knowsName: true,
+            knowsAdmissionDate: true,
+            events: {
+                seenNonWhiteBuilding: false,
+                seenEighthStatue: false,
+                heardLibraryNoises: false,
+                seenSilverGlasses: false,
+                heardNightKnock: false,
+                seenRedBracelet: false,
+                hadFalseMemory: false,
+                seenStrangeMirror: false,
+                wantToStay: false,
+                questionedRules: false,
+                foundSecretNote: false,
+                solvedDoorCode: false,
+                solvedPhoneCode: false,
+                solvedComputerCode: false,
+                solvedCipherNote: false,
+                metNoBraceletWoman: false
+            },
+            currentScene: "wake_up",
+            endings: [],
+            totalChoices: 0,
+            puzzleHistory: []
+        };
+        
+        // 存档系统（2个存档位）
+        let saveSlots = [null, null];
+        let currentSaveAction = null; // 'save' 或 'load'
+        let selectedSaveSlot = null;
+        
+        // 音乐系统
+        let musicEnabled = true;
+        let normalMusic = document.getElementById('normal-music');
+        let creepyMusic = document.getElementById('creepy-music');
+        
+        // 解密系统
+        let currentPuzzle = null;
+        let puzzleCallback = null;
+        
+        // 游戏数据
+        const gameData = {
+            scenes: {
+                "wake_up": {
+                    text: "您缓缓睁开眼睛，发现自己躺在一间纯白色的房间中。阳光透过百叶窗的缝隙洒进来，在墙壁上形成一道道斑驳的光影。<br><br>您坐起身，感到一阵轻微的头痛。床头柜上放着一本小册子，封面上写着《青山疗养院患者康复指南（内部公示版）》。<br><br>您记得自己是因为工作压力过大、出现焦虑和失眠症状，被家人送到这里接受为期一个月的\"沉浸式环境疗法\"。今天是入院的第一天。<br><br>门被轻轻推开，一位穿着白色制服的护士走了进来。\"早上好，先生。感觉怎么样？早餐已经准备好了，之后我会带您熟悉一下疗养院的环境。\"她微笑着说，但笑容似乎有些机械。",
+                    choices: [
+                        { text: "询问护士关于疗养院的情况", next: "ask_nurse", effect: { sanity: -1 } },
+                        { text: "仔细阅读《康复指南》", next: "read_guide", effect: { sanity: +2, rulesRemembered: 2 } },
+                        { text: "跟随护士去吃早餐", next: "go_breakfast", effect: { sanity: +1 } },
+                        { text: "尝试回忆自己是怎么来到这里的", next: "try_remember", effect: { sanity: -2 }, class: "warning" }
+                    ]
+                },
+                
+                "read_guide": {
+                    text: "您翻开《康复指南》，仔细阅读里面的内容。这些规则看起来有些奇怪，但又似乎有某种内在逻辑。您特别记住了几条：<br><br><span class='rule-highlight'>1. 本院主体建筑为纯白色。若看到任何非白色的附属建筑，请勿靠近。</span><br><span class='rule-highlight'>2. 花园内有七尊天使雕塑。如果您数出第八尊，请闭上眼睛默数十秒。</span><br><span class='rule-highlight'>3. 每晚锁门后绝不会再有工作人员敲门进入。</span><br><br>您刚读完指南，护士就轻声催促：\"先生，早餐时间要结束了。\"",
+                    choices: [
+                        { text: "询问护士这些规则的意义", next: "ask_rules", effect: { sanity: -2 } },
+                        { text: "前往餐厅吃早餐", next: "go_breakfast", effect: { sanity: +1 } },
+                        { text: "请求参观花园", next: "garden_morning", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "go_breakfast": {
+                    text: "您跟随护士来到餐厅。这里已经有一些患者在用餐，他们大多安静地低着头。您注意到所有患者都佩戴着蓝色手环，而工作人员都穿着白色制服。<br><br>早餐很简单：燕麦粥、水煮蛋和一杯牛奶。您吃饭时，一位中年男子坐到了您对面。他戴着蓝色手环，看起来很友善。",
+                    choices: [
+                        { text: "主动与他交谈", next: "talk_patient", effect: { sanity: +2 } },
+                        { text: "安静吃饭，不与人交流", next: "breakfast_alone", effect: { sanity: -1 } },
+                        { text: "观察其他患者", next: "observe_patients", effect: { sanity: -1 } }
+                    ]
+                },
+                
+                "talk_patient": {
+                    text: "您与对面的患者交谈起来。他叫李先生，已经在这里住了两周。\"一开始会觉得规则很奇怪，\"他低声说，\"但慢慢就习惯了。记住，一定要遵守规则，这对你的康复很重要。\"<br><br>您注意到他说话时眼神有些飘忽，似乎在警惕着什么。",
+                    choices: [
+                        { text: "询问他是否想过离开", next: "ask_leave", effect: { sanity: -2, events: { questionedRules: true } }, class: "danger" },
+                        { text: "询问花园的情况", next: "ask_garden", effect: { sanity: +1 } },
+                        { text: "结束对话，去参加认知训练", next: "cognitive_training", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "cognitive_training": {
+                    text: "上午9点，您来到认知训练室。房间里已经有十几位患者，大家都安静地坐着。指导医师走了进来，他戴着金色边框眼镜，开始讲解认知重构的技巧。<br><br>突然，您注意到窗外有什么东西——一栋暗红色的建筑，与主楼的纯白色截然不同。它就在花园的另一侧，但您早上参观时确信那里什么都没有。",
+                    choices: [
+                        { text: "立即向护士报告", next: "report_building", effect: { sanity: -2, events: { seenNonWhiteBuilding: true } }, class: "warning" },
+                        { text: "告诉自己这是幻觉，继续听课", next: "ignore_building", effect: { sanity: -2 }, class: "danger" },
+                        { text: "仔细观察那栋建筑", next: "observe_building", effect: { sanity: -2 }, class: "danger" }
+                    ]
+                },
+                
+                "report_building": {
+                    text: "您以身体不适为由离开教室，前往一楼护士站。一位白衣护士接待了您。当您描述看到的非白色建筑时，她点点头：\"谢谢您的报告，这是环境疗法的正常反应。有些患者会出现视觉调整期，我们会处理的。\"<br><br>她的反应如此平静，仿佛这是日常事务。您注意到护士站的墙上贴着一张日程表，上面用红笔画掉了几个日期。",
+                    choices: [
+                        { text: "询问被画掉的日期", next: "ask_dates", effect: { sanity: -2 } },
+                        { text: "要求回房间休息", next: "room_rest", effect: { sanity: +2 } },
+                        { text: "去花园散步", next: "garden_day", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "garden_day": {
+                    text: "您来到花园。阳光很好，空气清新。您数了数天使雕塑，确实有七尊。它们形态各异，但表情都宁静祥和。<br><br>您散步时，注意到一位年轻女性坐在长椅上。她没有佩戴手环，正低头哭泣。当您走近时，她突然抬起头，眼睛红肿：\"帮帮我，我不该在这里...\"",
+                    choices: [
+                        { text: "礼貌点头后迅速离开", next: "leave_no_bracelet_safe", effect: { sanity: -1, events: { seenRedBracelet: false, metNoBraceletWoman: true } }, class: "safe" },
+                        { text: "询问她需要什么帮助", next: "help_no_bracelet", effect: { sanity: -2, events: { seenRedBracelet: true, metNoBraceletWoman: true } }, class: "danger" },
+                        { text: "立即去找护士", next: "find_nurse_garden", effect: { sanity: -1, events: { metNoBraceletWoman: true } }, class: "warning" }
+                    ]
+                },
+                
+                "leave_no_bracelet_safe": {
+                    text: "您按照规则礼貌地点了点头，然后迅速离开了。走出几步后，您回头看了一眼，那个长椅上已经空无一人，仿佛刚才的一切只是幻觉。<br><br>您感到一阵寒意，但同时也庆幸自己遵守了规则。",
+                    choices: [
+                        { text: "继续在花园散步", next: "continue_garden_walk", effect: { sanity: +1 } },
+                        { text: "返回主楼", next: "return_to_main", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "help_no_bracelet": {
+                    text: "您走上前询问：\"你需要什么帮助？\"<br><br>女人抬起头，她的眼睛突然变得空洞无神：\"你...不该和我说话...\"她的声音变得扭曲，\"现在...你也被标记了...\"<br><br>您感到一阵强烈的恐惧，连忙后退。当她再次抬头时，脸上露出了诡异的微笑。",
+                    choices: [
+                        { text: "立即逃跑", next: "run_away", effect: { sanity: -5 } },
+                        { text: "大声呼救", next: "call_for_help", effect: { sanity: -3 } }
+                    ]
+                },
+                
+                "find_nurse_garden": {
+                    text: "您立即转身去找护士。当您带着护士回到长椅时，那个女人已经不见了。<br><br>护士平静地说：\"谢谢您的报告。有些患者会出现认知偏差，认为自己不属于这里。我们会处理的。\"",
+                    choices: [
+                        { text: "询问这种患者会怎样", next: "ask_about_patient", effect: { sanity: -2 } },
+                        { text: "不再追问，离开花园", next: "leave_garden_quiet", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "run_away": {
+                    text: "您头也不回地跑出了花园，直到回到主楼走廊才停下来。心跳如鼓，您靠在墙上大口喘气。<br><br>走廊的灯光闪烁了一下，您注意到墙上似乎有什么痕迹...",
+                    choices: [
+                        { text: "检查墙上的痕迹", next: "check_wall_marks", effect: { sanity: -2 } },
+                        { text: "直接回房间休息", next: "room_rest_after_escape", effect: { sanity: +2 } }
+                    ]
+                },
+                
+                "check_wall_marks": {
+                    text: "您走近墙壁，发现上面有一些细小的划痕，组成了奇怪的图案。仔细看，似乎是一些数字和字母：<br><br><div class='cipher-text'>KDSSB LV NHHS</div><br><br>下面还有一行小字：\"每字母位移3\"。",
+                    choices: [
+                        { text: "尝试破译这些文字", next: "puzzle_wall_cipher", effect: { sanity: -1 } },
+                        { text: "忽略痕迹，回房间", next: "room_rest_after_escape", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "continue_garden_walk": {
+                    text: "您决定继续在花园散步，试图平复心情。走到花园的另一侧时，您在一棵大树下发现了一个小小的金属盒子，上面有锁。",
+                    choices: [
+                        { text: "尝试打开盒子", next: "puzzle_garden_box", effect: { sanity: -1 } },
+                        { text: "不碰盒子，继续散步", next: "garden_walk_further", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "return_to_main": {
+                    text: "您决定返回主楼。在走廊里，您看到一位工作人员正在更换告示板上的通知。他离开后，您走近看了一眼，发现其中一张纸上似乎有奇怪的标记。",
+                    choices: [
+                        { text: "仔细查看标记", next: "check_notice_marks", effect: { sanity: -1 } },
+                        { text: "不理会，直接回房间", next: "room_rest_after_garden", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "night_room": {
+                    text: "晚上10点30分，护士查房后，您的房门从外面被锁上了。您躺在床上，努力入睡。<br><br>午夜时分，您被一阵敲门声惊醒。\"咚咚咚...\"声音缓慢而有节奏。您想起规则：锁门后绝不会再有工作人员敲门进入。<br><br>您悄悄下床，从门缝下看去——影子细长而扭曲，像是多条触手在蠕动，完全没有人类的轮廓。",
+                    choices: [
+                        { text: "立即返回床上，用被子蒙住头", next: "hide_bed", effect: { sanity: -2, events: { heardNightKnock: true } }, class: "safe" },
+                        { text: "询问门外是谁", next: "ask_knocker", effect: { sanity: -2 }, class: "danger" },
+                        { text: "尝试从窗户逃跑", next: "window_escape", effect: { sanity: -2 }, class: "danger" }
+                    ]
+                },
+                
+                "hide_bed": {
+                    text: "您按照规则立即返回床上，用被子紧紧蒙住头。敲门声持续了几分钟，然后变成了抓挠声，仿佛有什么东西在用力刮擦门板。<br><br>您听到低语声，不是通过耳朵，而是直接在大脑中回响：\"为什么拒绝？留下吧...这里才是家...\"<br><br>您紧紧捂住耳朵，直到早6点的起床铃响起。阳光照进房间时，一切恢复了正常，但门板上留下了几道深深的刮痕。",
+                    choices: [
+                        { text: "立即去护士站报告", next: "report_scratches", effect: { sanity: -2 } },
+                        { text: "检查门上的刮痕", next: "check_scratches", effect: { sanity: -2 } },
+                        { text: "照常洗漱，开始新一天", next: "new_day", effect: { sanity: +2 } }
+                    ]
+                },
+                
+                "library_night": {
+                    text: "晚上9点50分，您来到图书馆。书架区的灯还亮着，但根据规则，10点后不应进入。您决定在休息区阅读。<br><br>10点刚过，书架区的灯自动熄灭了。但几分钟后，它们又突然亮起，您听到里面传来书页翻动的声音和低语。一个身影在书架间移动，但不像人类——它的肢体关节以奇怪的角度弯曲着。",
+                    choices: [
+                        { text: "遵循规则，不理会声音继续阅读", next: "ignore_library", effect: { sanity: -1, events: { heardLibraryNoises: true } }, class: "safe" },
+                        { text: "好奇地走向书架区查看", next: "investigate_library", effect: { sanity: -2 }, class: "danger" },
+                        { text: "立即离开图书馆", next: "leave_library", effect: { sanity: -1 } }
+                    ]
+                },
+                
+                "mirror_incident": {
+                    text: "第三天早晨，您在卫生间洗漱时，抬头看向镜子。一瞬间，镜中的您露出了一个完全陌生的表情——嘴角扭曲成一个诡异的笑容，眼神空洞。<br><br>您吓得后退一步，再看时，镜中已是自己惊恐的脸。但那一瞬间的印象清晰无比，仿佛有另一个存在借用了您的面容。",
+                    choices: [
+                        { text: "立即用冷水冲洗脸部三次，重复姓名和入院日期", next: "mirror_ritual", effect: { sanity: -1, events: { seenStrangeMirror: true } }, class: "safe" },
+                        { text: "打碎镜子", next: "break_mirror", effect: { sanity: -2 }, class: "danger" },
+                        { text: "告诉自己这是幻觉，忽略它", next: "ignore_mirror", effect: { sanity: -2 }, class: "warning" }
+                    ]
+                },
+                
+                "secret_cipher_note": {
+                    text: "在图书馆的一本旧书里，您发现了一张夹在书页中的纸条。纸条上的文字看起来很怪异：<br><br><div class='cipher-text'>XFO ZPV SFBE UIJT, ZPV BSF HFUUJOH DMPTFS. UIF DPEF JT UIF OVNCFS PG BOHFMT QMVT UIF EBZ ZPV BSSJWFE.</div><br><br>这似乎是一种替换密码。纸条的右下角有一个小字：\"凯撒，位移7\"。",
+                    choices: [
+                        { text: "尝试破译纸条内容", next: "puzzle_caesar_cipher", effect: { sanity: -1 } },
+                        { text: "忽略纸条，继续阅读", next: "ignore_cipher_note", effect: { sanity: +1 } },
+                        { text: "将纸条交给工作人员", next: "give_cipher_note", effect: { sanity: -2 } }
+                    ]
+                },
+                
+                "old_computer": {
+                    text: "在图书馆的储藏室里，您发现了一台旧式电脑。屏幕是黑的，但键盘还在。旁边贴着一张便条：<br><br>\"系统登录密码：<br>将规则2中提到的数字（天使雕塑数量）乘以规则4中提到的眼镜类型数量，再加上规则1中提到的建筑颜色数量（纯白色算1种）。<br><br>提示：仔细阅读《康复指南》中的规则。\"",
+                    choices: [
+                        { text: "尝试计算密码", next: "puzzle_computer_password", effect: { sanity: -1 } },
+                        { text: "放弃，离开储藏室", next: "leave_computer", effect: { sanity: +1 } },
+                        { text: "强行破坏电脑", next: "break_computer", effect: { sanity: -3 }, class: "danger" }
+                    ]
+                },
+                
+                "locked_medicine_cabinet": {
+                    text: "在护士站的后面，您发现了一个上锁的药品柜。柜门上有一个数字键盘，旁边贴着一张标签：<br><br>\"紧急药品 - 仅限授权人员<br>密码提示：将花园开放时间的小时数（晚6点减去早8点）乘以夜间不应敲门的时间段（从锁门到起床铃响的小时数）。<br><br>注意：时间计算需精确到小时。\"",
+                    choices: [
+                        { text: "尝试计算密码", next: "puzzle_medicine_cabinet", effect: { sanity: -1 } },
+                        { text: "询问护士密码", next: "ask_nurse_password", effect: { sanity: -2 } },
+                        { text: "放弃尝试", next: "ignore_cabinet", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "mysterious_blueprint": {
+                    text: "在门卫室外的垃圾桶里，您发现了一张被撕碎的蓝图。拼凑起来后，上面显示着疗养院的平面图，但有一处标记为\"红色区域\"的建筑是您从未见过的。<br><br>蓝图底部有一段加密文字：<br><br><div class='cipher-text'>GSQQMRK XLI WXYHMRK XS GER FI E KVSYT SJ 2. XLI TVSTSWX SJ XLI HIWXYP XS HIWXYP PSZIW ERH XLI TVSTSWX SJ XLI JSVQIVW XS JSVQIVW PSZIW.</div><br><br>旁边有一个提示：\"每字母位移4\"。",
+                    choices: [
+                        { text: "尝试破译加密文字", next: "puzzle_blueprint_cipher", effect: { sanity: -1 } },
+                        { text: "将蓝图交给门卫", next: "give_blueprint_guard", effect: { sanity: -2 } },
+                        { text: "销毁蓝图", next: "destroy_blueprint", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "want_to_stay_feeling": {
+                    text: "第五天，一种奇怪的感觉开始萦绕在您心头。疗养院的日常生活虽然诡异，但您发现自己开始适应这里的节奏。花园里的天使雕塑看起来不再陌生，夜晚的异常声音也变得可以预测。<br><br>一个念头悄悄浮现：\"外面的世界有什么好？压力、竞争、复杂的人际关系...这里虽然有些奇怪，但至少简单、安全。\"<br><br>但您立即想起规则8——这是最危险的警报！",
+                    choices: [
+                        { text: "努力抗拒这个念头", next: "resist_stay", effect: { sanity: +2 } },
+                        { text: "认真考虑这个可能性", next: "consider_stay", effect: { sanity: -2, events: { wantToStay: true } }, class: "danger" },
+                        { text: "立即前往门卫室", next: "go_to_guard", effect: { sanity: +1 } }
+                    ]
+                },
+                
+                "final_choice": {
+                    text: "第七天，您感到一种奇怪的平静。疗养院的生活虽然充满异常，但您开始习惯这些规则。花园的天使雕塑看起来亲切，夜晚的声音变得熟悉，甚至那些异常现象也成了日常的一部分。<br><br>一个念头悄悄浮现：\"也许永远留在这里也不错...外面的世界有什么好？压力、焦虑、失望...这里至少是安全的。\"<br><br>但另一个声音在提醒您：规则8说这是最危险的警报。",
+                    choices: [
+                        { text: "抵抗念头，前往门卫室要求紧急评估", next: "good_ending", effect: { sanity: +2, events: { wantToStay: false } }, class: "safe" },
+                        { text: "接受这个想法，决定永远留下", next: "bad_ending", effect: { sanity: -2, events: { wantToStay: true } }, class: "danger" },
+                        { text: "质疑所有规则，认为都是控制手段", next: "rebel_ending", effect: { sanity: -2, events: { questionedRules: true } }, class: "warning" }
+                    ]
+                },
+                
+                // 恢复场景
+                "recover_sanity": {
+                    text: "您感到意识有些模糊，世界似乎在扭曲。您努力集中精神，想起了一些重要的事情——您的名字，您来这里的原因，您想要离开的决心。<br><br>深呼吸几次后，您感觉好了一些。认知稳定度恢复了。",
+                    choices: [
+                        { text: "继续探索", next: "continue_exploring", effect: { sanity: +10 } }
+                    ]
+                },
+                
+                // 结局场景
+                "good_ending": {
+                    text: "您抵抗住留下的诱惑，冲向主楼大门旁的门卫室。老门卫依旧低头看报，您颤抖着掏出入院时携带的旧手表递给他。<br><br>他缓缓抬头，这是您第一次看到他的眼睛——清澈而清醒，与疗养院其他工作人员截然不同。他点点头，递给您一把钥匙：\"后门，现在。不要回头。\"<br><br>您奔跑着，穿过一条从未见过的走廊，用钥匙打开一扇生锈的铁门。门外是真实的阳光、喧嚣的城市声音。您自由了。<br><br><strong>结局：康复出院</strong><br>您成功抵抗了疗养院的认知扭曲，遵守规则的同时保持了自我意志。您带着伤痕回归正常生活，但至少，您还是您。",
+                    isEnding: true,
+                    endingTitle: "康复出院",
+                    endingText: "您成功抵抗了疗养院的认知扭曲，遵守规则的同时保持了自我意志。您带着伤痕回归正常生活，但至少，您还是您。"
+                },
+                
+                "bad_ending": {
+                    text: "您接受了那个念头。是啊，为什么要离开呢？这里安全、有序，没有外面的烦恼。您微笑着走进花园，坐在天使雕塑旁。<br><br>护士找到了您，她的笑容终于显得真诚：\"恭喜，您康复了。从现在起，您是我们的荣誉患者。\"<br><br>他们给您换上了白色制服。您看着新来的患者们困惑的表情，微笑着递上《康复指南》。您将永远在这里，帮助其他人\"康复\"。<br><br><strong>结局：成为系统的一部分</strong><br>疗养院同化了您。您失去了离开的意愿，成为了这个扭曲系统的一员，永远困在这个白色牢笼中。",
+                    isEnding: true,
+                    endingTitle: "成为系统的一部分",
+                    endingText: "疗养院同化了您。您失去了离开的意愿，成为了这个扭曲系统的一员，永远困在这个白色牢笼中。"
+                },
+                
+                "rebel_ending": {
+                    text: "您决定不再遵守这些荒谬的规则。它们只是控制工具！您当众撕毁《康复指南》，大声质疑疗养院的一切。<br><br>工作人员迅速包围了您。最后看到的，是指导医师银色眼镜的反光。\"患者出现严重抗治疗反应，需要加强治疗。\"<br><br>您醒来时，发现自己被束缚在病床上。您将接受\"强化环境疗法\"，直到完全接受这里的规则。您再也没有机会见到门卫了。<br><br><strong>结局：强化治疗对象</strong><br>公开反抗让您成为了重点\"治疗\"对象。您的个人意志将被系统地瓦解，直到成为规则的顺从者。",
+                    isEnding: true,
+                    endingTitle: "强化治疗对象",
+                    endingText: "公开反抗让您成为了重点\"治疗\"对象。您的个人意志将被系统地瓦解，直到成为规则的顺从者。"
+                },
+                
+                "sanity_zero_ending": {
+                    text: "您的意识彻底崩溃了。现实与幻觉的界限完全消失，您再也无法分辨什么是真，什么是假。<br><br>您坐在花园里，对着空气自言自语。护士们经过时，只是同情地摇摇头。您将成为青山疗养院的永久居民，一个永远无法康复的患者。<br><br><strong>结局：认知彻底崩溃</strong><br>您的认知稳定度归零，彻底失去了自我。您将永远留在这个白色牢笼中，成为一个空壳。",
+                    isEnding: true,
+                    endingTitle: "认知彻底崩溃",
+                    endingText: "您的认知稳定度归零，彻底失去了自我。您将永远留在这个白色牢笼中，成为一个空壳。"
+                }
+            },
+            
+            // 谜题数据 - 增强版
+            puzzles: {
+                "wall_cipher": {
+                    title: "墙壁密文",
+                    text: "墙壁上的加密文字：<br><br><div class='cipher-text'>KDSSB LV NHHS</div><br><br>提示：这是凯撒密码，位移为3。请破译这段文字。<br><br>注意：文字可能与疗养院的规则有关。",
+                    answer: "happy new kee",
+                    hint: "凯撒密码位移3：K→H, D→A, S→P, S→P, B→Y, L→I, V→S, N→K, H→E, H→E, S→P",
+                    successText: "密码正确！您成功破译了密文：\"HAPPY NEW KEEP\" 可能应该是\"HAPPY NEW KEEP?\" 或者是\"HAPPY NEW KEEP...\" 这似乎是一个不完整的信息。",
+                    failText: "密码错误，墙上的文字似乎变得更加模糊了。",
+                    effect: { sanity: +3, events: { solvedCipherNote: true } }
+                },
+                "garden_box": {
+                    title: "花园金属盒",
+                    text: "花园大树下的金属盒需要密码打开。盒子上刻着：<br><br>\"密码是天使的数量乘以规则中提到的手环颜色种类数，再减去你的入院天数。\"<br><br>请仔细回忆《康复指南》中的相关内容：<br>1. 规则2：花园内有七尊天使雕塑<br>2. 规则6：请仅与佩戴蓝色手环的病友交谈。如果遇到佩戴红色手环或未佩戴手环的...<br>3. 您今天是第几天入院？",
+                    answer: "13",
+                    hint: "天使雕塑：7个；手环颜色：蓝色、红色、无手环共3种；入院天数：第1天。所以是7×3-1=20？不对，再仔细想想...",
+                    successText: "密码正确！盒子打开了。里面有一张纸条：\"不要相信白色的谎言。记住，1972年发生了什么？\"",
+                    failText: "密码错误，盒子发出轻微的咔哒声但没有打开。",
+                    effect: { sanity: +4, events: { solvedDoorCode: true } }
+                },
+                "caesar_cipher": {
+                    title: "凯撒密码破译",
+                    text: "您发现了一张加密纸条，上面写着：<br><br><div class='cipher-text'>XFO ZPV SFBE UIJT, ZPV BSF HFUUJOH DMPTFS. UIF DPEF JT UIF OVNCFS PG BOHFMT QMVT UIF EBZ ZPV BSSJWFE.</div><br><br>提示：这是凯撒密码，位移为7。请破译这段文字并找出密码数字。<br><br>注意：您需要结合《康复指南》中的规则来理解内容。",
+                    answer: "8",
+                    hint: "先破译凯撒密码，然后注意文字中提到的'天使的数量'和'您到达的日期'。规则2提到花园有7尊天使雕塑，您是在第1天入院的。",
+                    successText: "密码正确！您成功破译了密文：\"如果你读到这个，你正在接近。密码是天使的数量加上你到达的日期。\" 所以密码是7+1=8。",
+                    failText: "密码错误，纸条上的文字似乎变得更加模糊了。",
+                    effect: { sanity: +5, events: { solvedCipherNote: true } }
+                },
+                "computer_password": {
+                    title: "电脑系统密码",
+                    text: "您需要登录这台旧电脑。密码提示：<br><br>\"将规则2中提到的数字（天使雕塑数量）乘以规则4中提到的眼镜类型数量，再加上规则1中提到的建筑颜色数量（纯白色算1种）。\"<br><br>请仔细回忆《康复指南》中的相关内容：<br>1. 规则2：花园内有七尊天使雕塑<br>2. 规则4：确认指导医师佩戴金色边框眼镜，如果发现其佩戴银色或无框眼镜...<br>3. 规则1：本院主体建筑为纯白色",
+                    answer: "22",
+                    hint: "天使雕塑：7个；眼镜类型：金色、银色、无框共3种；建筑颜色：纯白色1种。所以是7×3+1=22",
+                    successText: "密码正确！电脑启动了。屏幕上显示着一些患者档案，其中一些被标记为'已同化'。",
+                    failText: "密码错误，电脑发出刺耳的警报声。",
+                    effect: { sanity: +4, events: { solvedComputerCode: true } }
+                },
+                "medicine_cabinet": {
+                    title: "药品柜密码",
+                    text: "药品柜需要4位密码。提示：<br><br>\"将花园开放时间的小时数（晚6点减去早8点）乘以夜间不应敲门的时间段（从锁门到起床铃响的小时数）。\"<br><br>根据《康复指南》：<br>1. 花园开放时间：早8点至晚6点<br>2. 规则5：每晚10点30分查房后锁门，早6点起床铃响<br>3. 锁门后不应有敲门声",
+                    answer: "76",
+                    hint: "花园开放：18-8=10小时；夜间不应敲门：22:30锁门到6:00，共7.5小时，四舍五入为8小时？或者精确计算：从22:30到6:00是7.5小时，但密码需要整数...",
+                    successText: "密码正确！药品柜打开了。里面有一些标着'认知稳定剂'的药瓶，还有一张纸条：'不要服用，这些会让人忘记想离开的念头。'",
+                    failText: "密码错误，药品柜发出警告红光。",
+                    effect: { sanity: +5, events: { solvedDoorCode: true } }
+                }
+            }
+        };
+        
+        // 初始化游戏
+        function initGame() {
+            // 设置欢迎面板
+            document.getElementById('confirm-btn-1').addEventListener('click', () => {
+                document.getElementById('welcome-panel-1').classList.add('hidden');
+                document.getElementById('welcome-panel-2').classList.remove('hidden');
+            });
+            
+            document.getElementById('confirm-btn-2').addEventListener('click', () => {
+                document.getElementById('welcome-panel-2').classList.add('hidden');
+                startGame();
+            });
+            
+            // 初始化存档系统
+            loadSaveSlotsFromStorage();
+            
+            // 绑定按钮事件
+            document.getElementById('save-game-option').addEventListener('click', () => openSaveLoadPanel('save'));
+            document.getElementById('load-game-option').addEventListener('click', () => openSaveLoadPanel('load'));
+            document.getElementById('restart-game-option').addEventListener('click', restartGame);
+            document.getElementById('game-settings-btn').addEventListener('click', openSettingsPanel);
+            document.getElementById('settings-btn').addEventListener('click', openSettingsPanel);
+            
+            // 绑定设置面板事件
+            document.getElementById('settings-close-btn').addEventListener('click', closeSettingsPanel);
+            
+            // 绑定存档面板事件
+            document.getElementById('panel-cancel').addEventListener('click', closeSaveLoadPanel);
+            document.getElementById('panel-confirm').addEventListener('click', confirmSaveLoadAction);
+            
+            // 绑定谜题面板事件
+            document.getElementById('puzzle-submit').addEventListener('click', submitPuzzleAnswer);
+            document.getElementById('puzzle-cancel').addEventListener('click', closePuzzlePanel);
+            
+            // 绑定结局面板事件
+            document.getElementById('ending-restart-btn').addEventListener('click', restartGame);
+            document.getElementById('ending-author-btn').addEventListener('click', showAuthorMessage);
+            document.getElementById('author-close-btn').addEventListener('click', closeAuthorMessage);
+            
+            // 音乐控制
+            document.getElementById('music-btn').addEventListener('click', toggleMusic);
+            
+            // 初始化音乐
+            normalMusic.volume = 0.3;
+            creepyMusic.volume = 0.3;
+            
+            // 显示第一个欢迎面板
+            document.getElementById('welcome-panel-1').classList.remove('hidden');
+        }
+        
+        // 开始游戏
+        function startGame() {
+            updateDisplay();
+            showScene("wake_up");
+            
+            // 开始播放音乐
+            updateMusic();
+            
+            // 显示初始通知
+            showNotification("欢迎来到青山疗养院。请记住：您的目标是康复出院。");
+        }
+        
+        // 显示场景
+        function showScene(sceneId) {
+            const scene = gameData.scenes[sceneId];
+            if (!scene) {
+                console.error(`场景 ${sceneId} 不存在`);
+                showScene("continue_exploring");
+                return;
+            }
+            
+            gameState.currentScene = sceneId;
+            
+            // 更新游戏文本
+            let sceneText = scene.text;
+            
+            // 如果认知稳定度低，添加乱码效果
+            if (gameState.sanity < 30) {
+                sceneText = addGlitchEffect(sceneText);
+            }
+            
+            document.getElementById('game-text').innerHTML = sceneText;
+            
+            // 更新选择按钮
+            const choiceButtons = document.querySelectorAll('.choice-btn');
+            const choices = scene.choices || [];
+            
+            // 根据当前场景和游戏状态，动态调整可用的选择
+            let availableChoices = filterChoices(choices);
+            
+            // 如果认知稳定度低于20，添加恢复选项
+            if (gameState.sanity < 20 && !scene.isEnding && sceneId !== "recover_sanity") {
+                availableChoices.push({
+                    text: "集中精神，尝试恢复清醒",
+                    next: "recover_sanity",
+                    effect: { sanity: +10 },
+                    class: "safe"
+                });
+            }
+            
+            // 隐藏所有按钮
+            choiceButtons.forEach(btn => {
+                btn.style.display = 'none';
+                btn.removeAttribute('data-next');
+                btn.removeAttribute('data-effect');
+            });
+            
+            // 显示可用的选择
+            availableChoices.forEach((choice, index) => {
+                if (index < choiceButtons.length) {
+                    const btn = choiceButtons[index];
+                    btn.textContent = choice.text;
+                    btn.className = `choice-btn ${choice.class || ''}`;
+                    btn.setAttribute('data-next', choice.next);
+                    btn.setAttribute('data-effect', JSON.stringify(choice.effect || {}));
+                    btn.style.display = 'block';
+                    
+                    // 重新绑定事件
+                    btn.onclick = () => handleChoice(choice.next, choice.effect || {});
+                }
+            });
+            
+            // 如果是结局场景
+            if (scene.isEnding) {
+                gameState.endings.push(sceneId);
+                showEnding(scene.endingTitle, scene.endingText);
+            }
+            
+            updateDisplay();
+        }
+        
+        // 添加乱码效果
+        function addGlitchEffect(text) {
+            // 随机选择一些文字添加乱码效果
+            const words = text.split(' ');
+            const glitchCount = Math.floor(words.length * 0.1); // 10%的文字受影响
+            
+            for (let i = 0; i < glitchCount; i++) {
+                const index = Math.floor(Math.random() * words.length);
+                if (words[index].length > 3 && !words[index].includes('<') && !words[index].includes('>')) {
+                    // 添加乱码效果
+                    words[index] = `<span class="glitch-text">${words[index]}</span>`;
+                }
+            }
+            
+            return words.join(' ');
+        }
+        
+        // 根据游戏状态过滤选择
+        function filterChoices(choices) {
+            // 第三天可能发现密码纸条（如果还没解决）
+            if (gameState.day >= 3 && !gameState.events.solvedCipherNote && Math.random() > 0.5 && !gameState.events.metNoBraceletWoman) {
+                const extraChoice = {
+                    text: "在图书馆发现加密纸条",
+                    next: "secret_cipher_note",
+                    effect: { sanity: -1 },
+                    class: "warning"
+                };
+                return [...choices, extraChoice];
+            }
+            
+            // 第四天可能发现旧电脑（如果还没解决）
+            if (gameState.day >= 4 && !gameState.events.solvedComputerCode && Math.random() > 0.5 && !gameState.events.metNoBraceletWoman) {
+                const extraChoice = {
+                    text: "发现储藏室里的旧电脑",
+                    next: "old_computer",
+                    effect: { sanity: -1 },
+                    class: "warning"
+                };
+                return [...choices, extraChoice];
+            }
+            
+            // 第五天可能发现药品柜（如果还没解决）
+            if (gameState.day >= 5 && !gameState.events.solvedDoorCode && Math.random() > 0.5 && !gameState.events.metNoBraceletWoman) {
+                const extraChoice = {
+                    text: "发现上锁的药品柜",
+                    next: "locked_medicine_cabinet",
+                    effect: { sanity: -1 },
+                    class: "warning"
+                };
+                return [...choices, extraChoice];
+            }
+            
+            // 第五天触发想留下的感觉
+            if (gameState.day >= 5 && Math.random() > 0.7 && gameState.currentScene !== "want_to_stay_feeling" && 
+                gameState.currentScene !== "final_choice" && !gameState.currentScene.includes("ending")) {
+                const extraChoice = {
+                    text: "感到想永远留在这里的冲动",
+                    next: "want_to_stay_feeling",
+                    effect: { sanity: -1 },
+                    class: "danger"
+                };
+                return [...choices, extraChoice];
+            }
+            
+            return choices;
+        }
+        
+        // 处理选择
+        function handleChoice(nextScene, effects) {
+            // 增加选择计数
+            gameState.totalChoices++;
+            
+            // 保存旧值用于显示变化
+            const oldSanity = gameState.sanity;
+            
+            // 应用效果
+            if (effects.sanity !== undefined) {
+                gameState.sanity += effects.sanity;
+                if (gameState.sanity > 100) gameState.sanity = 100;
+                if (gameState.sanity < 0) gameState.sanity = 0;
+                
+                // 显示认知稳定度变化
+                showSanityChange(effects.sanity);
+                
+                // 认知稳定度过低的特殊处理
+                if (gameState.sanity < 20 && oldSanity >= 20) {
+                    showNotification("警告：认知稳定度过低！您开始混淆现实与幻觉。");
+                }
+            }
+            
+            if (effects.rulesRemembered) {
+                gameState.rulesRemembered += effects.rulesRemembered;
+            }
+            
+            // 更新事件状态
+            if (effects.events) {
+                Object.keys(effects.events).forEach(eventKey => {
+                    gameState.events[eventKey] = effects.events[eventKey];
+                });
+            }
+            
+            // 如果选择了解谜选项，打开解谜面板
+            if (nextScene.startsWith("puzzle_")) {
+                const puzzleId = nextScene.replace("puzzle_", "");
+                openPuzzlePanel(puzzleId, () => {
+                    // 谜题解决后的回调
+                    advanceTime();
+                    // 根据谜题类型决定下一个场景
+                    if (puzzleId === "wall_cipher") {
+                        showScene("room_rest_after_escape");
+                    } else if (puzzleId === "garden_box") {
+                        showScene("garden_walk_further");
+                    } else {
+                        showScene("continue_exploring");
+                    }
+                });
+                return;
+            }
+            
+            // 更新时间
+            advanceTime();
+            
+            // 显示场景
+            showScene(nextScene);
+            
+            // 检查游戏状态
+            checkGameState();
+            
+            // 更新音乐
+            updateMusic();
+        }
+        
+        // 显示认知稳定度变化
+        function showSanityChange(change) {
+            const indicator = document.getElementById('sanity-change-indicator');
+            indicator.textContent = `认知稳定度 ${change >= 0 ? '+' : ''}${change}`;
+            indicator.className = `sanity-change-indicator ${change >= 0 ? 'positive' : 'negative'}`;
+            indicator.style.display = 'block';
+            
+            // 重置动画
+            indicator.style.animation = 'none';
+            setTimeout(() => {
+                indicator.style.animation = 'fadeOut 2s forwards';
+            }, 10);
+        }
+        
+        // 更新时间
+        function advanceTime() {
+            // 简化版时间系统：每次选择推进时间
+            const timeUnits = ["08:00", "08:30", "09:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00", "00:00", "06:00"];
+            const currentIndex = timeUnits.indexOf(gameState.time);
+            
+            if (currentIndex < timeUnits.length - 1) {
+                gameState.time = timeUnits[currentIndex + 1];
+            } else {
+                // 新的一天
+                gameState.time = "08:00";
+                gameState.day++;
+                
+                // 每过一天认知稳定度自然下降
+                gameState.sanity -= 2;
+                if (gameState.sanity < 0) gameState.sanity = 0;
+                
+                showNotification(`第${gameState.day}天开始。认知稳定度-2。`);
+                
+                // 第七天触发最终选择
+                if (gameState.day >= 7 && !gameState.currentScene.includes("ending")) {
+                    setTimeout(() => {
+                        showScene("final_choice");
+                    }, 1000);
+                }
+                
+                // 游戏时间控制：大约1-1.5小时游戏时间（约15-20个选择）
+                if (gameState.totalChoices >= 20 && !gameState.currentScene.includes("ending")) {
+                    // 强制推进到最终选择
+                    setTimeout(() => {
+                        showScene("final_choice");
+                    }, 1000);
+                }
+            }
+        }
+        
+        // 检查游戏状态
+        function checkGameState() {
+            // 认知稳定度为0的结局
+            if (gameState.sanity <= 0 && !gameState.currentScene.includes("ending")) {
+                setTimeout(() => {
+                    showScene("sanity_zero_ending");
+                }, 1500);
+                return;
+            }
+            
+            // 违反关键规则的结局
+            if (gameState.events.questionedRules && gameState.day > 3 && !gameState.currentScene.includes("ending")) {
+                // 质疑规则且超过三天，触发反抗结局
+                setTimeout(() => {
+                    showScene("rebel_ending");
+                }, 1500);
+                return;
+            }
+            
+            // 强烈想留下的结局
+            if (gameState.events.wantToStay && gameState.day > 5 && !gameState.currentScene.includes("ending")) {
+                setTimeout(() => {
+                    showScene("bad_ending");
+                }, 1500);
+                return;
+            }
+        }
+        
+        // 更新显示
+        function updateDisplay() {
+            document.getElementById('sanity-value').textContent = gameState.sanity;
+            document.getElementById('day-value').textContent = gameState.day;
+            document.getElementById('rules-remembered').textContent = gameState.rulesRemembered;
+            document.getElementById('private-item').textContent = gameState.privateItem;
+            document.getElementById('time-display').textContent = `第${gameState.day}天 ${gameState.time}`;
+            document.getElementById('location-display').textContent = gameState.location;
+            
+            // 更新规则提醒列表
+            const rulesList = document.getElementById('rules-list');
+            rulesList.innerHTML = '';
+            
+            const activeRules = [];
+            
+            // 根据触发的事件添加规则提醒
+            if (gameState.events.seenNonWhiteBuilding) {
+                activeRules.push({ text: "非白色建筑出现时立即报告护士", important: true });
+            }
+            
+            if (gameState.events.seenEighthStatue) {
+                activeRules.push({ text: "花园出现第八尊雕塑时闭眼哼唱", important: true });
+            }
+            
+            if (gameState.events.heardNightKnock) {
+                activeRules.push({ text: "夜晚异常敲门时蒙头躲避", important: true });
+            }
+            
+            if (gameState.events.seenSilverGlasses) {
+                activeRules.push({ text: "医师戴银色眼镜时立即离开并报告", important: true });
+            }
+            
+            if (gameState.events.seenRedBracelet) {
+                activeRules.push({ text: "遇到红手环病友时不要对话", important: true });
+            }
+            
+            if (gameState.events.hadFalseMemory || gameState.events.seenStrangeMirror) {
+                activeRules.push({ text: "身份认知异常时立即用冷水洗脸", important: true });
+            }
+            
+            if (gameState.events.wantToStay) {
+                activeRules.push({ text: "产生留下念头时立即找门卫", important: true });
+            }
+            
+            if (gameState.events.metNoBraceletWoman) {
+                activeRules.push({ text: "遇到无手环者不要交谈", important: true });
+            }
+            
+            // 添加基础规则
+            activeRules.push({ text: "护士制服均为白色" });
+            activeRules.push({ text: "花园天使雕塑只有七尊" });
+            activeRules.push({ text: "夜晚锁门后不应有敲门声" });
+            activeRules.push({ text: "只与蓝手环病友交谈" });
+            
+            // 限制显示数量
+            const displayRules = activeRules.slice(0, 6);
+            
+            displayRules.forEach(rule => {
+                const li = document.createElement('li');
+                li.textContent = rule.text;
+                if (rule.important) {
+                    li.className = 'important';
+                }
+                rulesList.appendChild(li);
+            });
+            
+            // 更新低认知稳定度效果
+            updateLowSanityEffects();
+        }
+        
+        // 更新低认知稳定度视觉效果
+        function updateLowSanityEffects() {
+            const body = document.body;
+            const container = document.querySelector('.container');
+            
+            if (gameState.sanity < 30) {
+                body.classList.add('low-sanity');
+                container.classList.add('low-sanity');
+            } else {
+                body.classList.remove('low-sanity');
+                container.classList.remove('low-sanity');
+            }
+        }
+        
+        // 更新音乐
+        function updateMusic() {
+            if (!musicEnabled) {
+                normalMusic.pause();
+                creepyMusic.pause();
+                return;
+            }
+            
+            if (gameState.sanity < 30) {
+                if (normalMusic.played.length > 0) {
+                    normalMusic.pause();
+                }
+                if (creepyMusic.paused) {
+                    creepyMusic.play().catch(e => console.log("音乐播放被阻止:", e));
+                }
+            } else {
+                if (creepyMusic.played.length > 0) {
+                    creepyMusic.pause();
+                }
+                if (normalMusic.paused) {
+                    normalMusic.play().catch(e => console.log("音乐播放被阻止:", e));
+                }
+            }
+        }
+        
+        // 切换音乐
+        function toggleMusic() {
+            const musicBtn = document.getElementById('music-btn');
+            musicEnabled = !musicEnabled;
+            
+            if (musicEnabled) {
+                musicBtn.classList.remove('off');
+                musicBtn.classList.add('on');
+                updateMusic();
+            } else {
+                musicBtn.classList.remove('on');
+                musicBtn.classList.add('off');
+                normalMusic.pause();
+                creepyMusic.pause();
+            }
+        }
+        
+        // 存档系统
+        function loadSaveSlotsFromStorage() {
+            const savedSlots = localStorage.getItem('青山疗养院存档位');
+            if (savedSlots) {
+                try {
+                    saveSlots = JSON.parse(savedSlots);
+                } catch (e) {
+                    console.error('读取存档位失败:', e);
+                    saveSlots = [null, null];
+                }
+            }
+        }
+        
+        function saveSaveSlotsToStorage() {
+            localStorage.setItem('青山疗养院存档位', JSON.stringify(saveSlots));
+        }
+        
+        // 打开设置面板
+        function openSettingsPanel() {
+            document.getElementById('settings-panel').style.display = 'flex';
+        }
+        
+        function closeSettingsPanel() {
+            document.getElementById('settings-panel').style.display = 'none';
+        }
+        
+        function openSaveLoadPanel(action) {
+            currentSaveAction = action;
+            selectedSaveSlot = null;
+            
+            // 更新面板标题
+            document.getElementById('panel-title').textContent = 
+                action === 'save' ? '选择存档位' : '选择要读取的存档';
+            
+            // 生成存档位显示
+            const slotsContainer = document.getElementById('save-slots');
+            slotsContainer.innerHTML = '';
+            
+            for (let i = 0; i < 2; i++) {
+                const slot = saveSlots[i];
+                const slotElement = document.createElement('div');
+                slotElement.className = `save-slot ${slot ? '' : 'empty'}`;
+                slotElement.dataset.slot = i;
+                
+                if (slot) {
+                    const date = new Date(slot.timestamp);
+                    slotElement.innerHTML = `
+                        <div class="save-slot-title">存档位 ${i + 1}</div>
+                        <div class="save-slot-info">
+                            第${slot.gameState.day}天 ${slot.gameState.time} · 认知稳定度: ${slot.gameState.sanity}<br>
+                            ${date.toLocaleDateString()} ${date.toLocaleTimeString()}
+                        </div>
+                    `;
+                } else {
+                    slotElement.innerHTML = `
+                        <div class="save-slot-title">存档位 ${i + 1}</div>
+                        <div class="save-slot-info">空存档位</div>
+                    `;
+                }
+                
+                slotElement.addEventListener('click', () => {
+                    // 清除之前的选择
+                    document.querySelectorAll('.save-slot').forEach(s => {
+                        s.style.borderColor = '';
+                    });
+                    
+                    // 标记当前选择
+                    slotElement.style.borderColor = '#7aa2f7';
+                    selectedSaveSlot = i;
+                });
+                
+                slotsContainer.appendChild(slotElement);
+            }
+            
+            // 隐藏设置面板，显示存档面板
+            closeSettingsPanel();
+            document.getElementById('save-load-panel').style.display = 'flex';
+        }
+        
+        function closeSaveLoadPanel() {
+            document.getElementById('save-load-panel').style.display = 'none';
+            currentSaveAction = null;
+            selectedSaveSlot = null;
+            openSettingsPanel();
+        }
+        
+        function confirmSaveLoadAction() {
+            if (selectedSaveSlot === null) {
+                showNotification('请选择一个存档位');
+                return;
+            }
+            
+            if (currentSaveAction === 'save') {
+                // 保存游戏
+                const saveData = {
+                    gameState: {...gameState},
+                    timestamp: new Date().toISOString()
+                };
+                
+                saveSlots[selectedSaveSlot] = saveData;
+                saveSaveSlotsToStorage();
+                showNotification(`游戏已保存到存档位 ${selectedSaveSlot + 1}`);
+                
+            } else if (currentSaveAction === 'load') {
+                // 读取游戏
+                const saveData = saveSlots[selectedSaveSlot];
+                
+                if (!saveData) {
+                    showNotification('该存档位为空');
+                    return;
+                }
+                
+                gameState = {...saveData.gameState};
+                updateDisplay();
+                showScene(gameState.currentScene);
+                updateMusic();
+                showNotification(`已加载存档位 ${selectedSaveSlot + 1}`);
+            }
+            
+            closeSaveLoadPanel();
+        }
+        
+        // 谜题系统
+        function openPuzzlePanel(puzzleId, callback) {
+            const puzzle = gameData.puzzles[puzzleId];
+            if (!puzzle) {
+                console.error(`谜题 ${puzzleId} 不存在`);
+                if (callback) callback();
+                return;
+            }
+            
+            currentPuzzle = puzzle;
+            puzzleCallback = callback;
+            
+            document.getElementById('puzzle-title').textContent = puzzle.title;
+            document.getElementById('puzzle-text').innerHTML = puzzle.text;
+            document.getElementById('puzzle-hint').textContent = `提示：${puzzle.hint}`;
+            document.getElementById('puzzle-input').value = '';
+            
+            document.getElementById('puzzle-panel').style.display = 'flex';
+        }
+        
+        function closePuzzlePanel() {
+            document.getElementById('puzzle-panel').style.display = 'none';
+            currentPuzzle = null;
+            puzzleCallback = null;
+        }
+        
+        function submitPuzzleAnswer() {
+            const input = document.getElementById('puzzle-input').value.trim();
+            
+            if (!input) {
+                showNotification('请输入答案');
+                return;
+            }
+            
+            if (input === currentPuzzle.answer) {
+                // 谜题解决成功
+                showNotification(currentPuzzle.successText);
+                
+                // 应用效果
+                if (currentPuzzle.effect.sanity) {
+                    gameState.sanity += currentPuzzle.effect.sanity;
+                    if (gameState.sanity > 100) gameState.sanity = 100;
+                }
+                
+                if (currentPuzzle.effect.events) {
+                    Object.keys(currentPuzzle.effect.events).forEach(eventKey => {
+                        gameState.events[eventKey] = currentPuzzle.effect.events[eventKey];
+                    });
+                }
+                
+                // 记录谜题历史
+                gameState.puzzleHistory.push(currentPuzzle.title);
+                
+                // 关闭谜题面板，执行回调
+                closePuzzlePanel();
+                if (puzzleCallback) puzzleCallback();
+                
+            } else {
+                // 谜题解决失败
+                showNotification(currentPuzzle.failText);
+                gameState.sanity -= 2;
+                if (gameState.sanity < 0) gameState.sanity = 0;
+                updateDisplay();
+            }
+        }
+        
+        // 显示通知
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notification-text').textContent = message;
+            
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // 显示结局
+        function showEnding(title, text) {
+            // 停止所有音乐
+            normalMusic.pause();
+            creepyMusic.pause();
+            
+            document.getElementById('ending-title').textContent = title;
+            document.getElementById('ending-text').textContent = text;
+            document.getElementById('ending-screen').style.display = 'flex';
+        }
+        
+        // 显示作者的话
+        function showAuthorMessage() {
+            document.getElementById('author-message').style.display = 'flex';
+        }
+        
+        function closeAuthorMessage() {
+            document.getElementById('author-message').style.display = 'none';
+        }
+        
+        // 重新开始游戏
+        function restartGame() {
+            document.getElementById('ending-screen').style.display = 'none';
+            document.getElementById('author-message').style.display = 'none';
+            document.getElementById('sanity-change-indicator').style.display = 'none';
+            closeSettingsPanel();
+            closeSaveLoadPanel();
+            closePuzzlePanel();
+            
+            // 重置游戏状态
+            gameState = {
+                day: 1,
+                time: "08:00",
+                location: "病房",
+                sanity: 85,
+                rulesRemembered: 3,
+                privateItem: "手表",
+                hasReadGuide: false,
+                knowsMelody: false,
+                knowsName: true,
+                knowsAdmissionDate: true,
+                events: {
+                    seenNonWhiteBuilding: false,
+                    seenEighthStatue: false,
+                    heardLibraryNoises: false,
+                    seenSilverGlasses: false,
+                    heardNightKnock: false,
+                    seenRedBracelet: false,
+                    hadFalseMemory: false,
+                    seenStrangeMirror: false,
+                    wantToStay: false,
+                    questionedRules: false,
+                    foundSecretNote: false,
+                    solvedDoorCode: false,
+                    solvedPhoneCode: false,
+                    solvedComputerCode: false,
+                    solvedCipherNote: false,
+                    metNoBraceletWoman: false
+                },
+                currentScene: "wake_up",
+                endings: [],
+                totalChoices: 0,
+                puzzleHistory: []
+            };
+            
+            updateDisplay();
+            showScene("wake_up");
+            updateMusic();
+            showNotification("新游戏开始。祝您早日康复！");
+        }
+        
+        // 初始化游戏
+        window.onload = initGame;
+    </script>
+</body>
+</html>
